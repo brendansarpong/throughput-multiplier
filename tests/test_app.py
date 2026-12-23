@@ -9,6 +9,7 @@ from app import create_app
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(words, "words", {})
+    monkeypatch.setattr("seed.words", {})
     return create_app(str(tmp_path / "t.db")).test_client()
 
 
