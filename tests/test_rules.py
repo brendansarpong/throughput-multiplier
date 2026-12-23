@@ -67,3 +67,13 @@ def test_clean_reuse_scores_zero():
     marked = rules.mark_sentences(body, [claim()], "personal_loan", TODAY)
     found = rules.check(body, "personal_loan", "email", [claim()], TODAY)
     assert rules.risk_score(found, marked, "email", "personal_loan") == 0
+
+
+def test_claim_does_not_match_inside_a_bigger_number():
+    c = claim(text="8.99% APR")
+    assert rules.match_claims("Now 18.99% APR.", [c], "personal_loan", TODAY) == []
+
+
+def test_tacking_words_onto_a_claim_makes_it_new():
+    marked = rules.mark_sentences("Rates from 8.99% APR for everybody.", [claim()], "personal_loan", TODAY)
+    assert marked[0][1] == "new"

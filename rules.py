@@ -33,6 +33,10 @@ def flat(text):
     return " ".join((text or "").lower().split()).rstrip(".!?")
 
 
+def contains(hay, needle):
+    return bool(re.search(r"(?<![\w.$])" + re.escape(needle) + r"(?![\w%])", hay))
+
+
 def has_number_claim(sentence):
     return bool(re.search(r"[$%]|\d", sentence) or re.search(r"\b(no|zero) (\w+ )?fees?\b|\blowest\b|\bbest\b|\binstant", sentence, re.I))
 
@@ -48,25 +52,24 @@ def match_claims(body, claims, product, today=None):
     text = flat(body)
     used = []
     for c in claims:
-        if c["product"] == product and flat(c["text"]) and flat(c["text"]) in text:
+        if c["product"] == product and flat(c["text"]) and contains(text, flat(c["text"])):
             used.append({**dict(c), "expired": is_expired(c, today)})
     return used
 
 
 def mark_sentences(body, claims, product, today=None):
     used = match_claims(body, claims, product, today)
-    allowed = [flat(c["text"]) for c in used if not c["expired"]]
+    allowed = [flat(part) for c in used if not c["expired"] for part in sentences(c["text"])]
     disclosures = [flat(c["disclosure"]) for c in used if c["disclosure"]]
     marked = []
     for s in sentences(body):
         f = flat(s)
-        if any(a in f for a in allowed):
-            kind = "approved"
-            leftover = f
-            for a in allowed:
+        leftover = f
+        for a in allowed:
+            if contains(leftover, a):
                 leftover = leftover.replace(a, "")
-            if has_number_claim(leftover):
-                kind = "new"
+        if leftover != f:
+            kind = "new" if leftover.strip(" ,;:.!?*") else "approved"
         elif any(f in d for d in disclosures):
             kind = "disclosure"
         elif has_number_claim(s):
