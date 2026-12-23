@@ -1,17 +1,13 @@
-import csv
+from configparser import ConfigParser
 from pathlib import Path
 
-SHEET = Path(__file__).with_name("copy_sheet.csv")
+TEXT = Path(__file__).with_name("text.ini")
 
 
-def load(path=SHEET):
-    raw = path.read_bytes()
-    try:
-        text = raw.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        text = raw.decode("cp1252")
-    rows = csv.DictReader(text.splitlines(keepends=True))
-    return {r["key"]: (r.get("your_text") or "").strip() for r in rows}
+def load(path=TEXT):
+    parser = ConfigParser(interpolation=None)
+    parser.read(path, encoding="utf-8-sig")
+    return {key: value for section in parser.sections() for key, value in parser[section].items()}
 
 
 words = load()
