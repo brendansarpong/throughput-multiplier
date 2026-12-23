@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "_fields.html" import token, who %}
+{% block main %}
+  <h1>{{ asset.title }}</h1>
+  <dl class="meta">
+    <div><dt>{{ t('col_status') }}</dt><dd>{{ t('status_' ~ asset.status) }}</dd></div>
+    <div><dt>{{ t('col_product') }}</dt><dd>{{ t('product_' ~ asset.product) }}</dd></div>
+    <div><dt>{{ t('col_channel') }}</dt><dd>{{ t('channel_' ~ asset.channel) }}</dd></div>
+    <div><dt>{{ t('field_owner') }}</dt><dd>{{ asset.owner }}</dd></div>
+    <div><dt>{{ t('col_version') }}</dt><dd>{{ asset.version }}</dd></div>
+  </dl>
+
+  <div class="split">
+    <div>
+      <article class="proof">
+        {% for text, kind in marked %}<span class="{{ kind }}">{{ text }}</span> {% endfor %}
+      </article>
+      <ul class="legend">
+        <li><span class="approved">{{ t('legend_approved') }}</span></li>
+        <li><span class="new">{{ t('legend_new') }}</span></li>
+        <li><span class="disclosure">{{ t('legend_disclosure') }}</span></li>
+      </ul>
+
+      {% if compared_to %}
+        <h2>{{ t('changes_since') }} {{ compared_to }}</h2>
+        <ul class="diff">
+          {% for line in changes %}
+            {% if line[0] == '+' %}<li><ins>{{ line[2:] }}</ins></li>{% else %}<li><del>{{ line[2:] }}</del></li>{% endif %}
+          {% else %}
+            <li class="empty">{{ t('empty_list') }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <details {{ 'open' if blocked }}>
+        <summary>{{ t('edit_heading') }}</summary>
+        <form method="post" action="{{ url_for('save', asset_id=asset.id) }}">
+          {{ token() }}
+          <label>{{ t('field_body') }} <textarea name="body" rows="10" required maxlength="5000">{{ body }}</textarea></label>
+          {{ who() }}
+          <button>{{ t('button_save') }}</button>
+        </form>
+        <h3>{{ t('approved_claims') }}</h3>
+        <ul class="claims">
+          {% for c in claims %}<li>{{ c.text }} {% if c.disclosure %}<em>{{ c.disclosure }}</em>{% endif %}</li>{% else %}<li class="empty">{{ t('empty_list') }}</li>{% endfor %}
+        </ul>
+      </details>
+    </div>
+
+    <aside>
+      <h2>{{ t('findings_heading') }}</h2>
+      <ul class="findings">
+        {% for f in findings %}
+          <li class="{{ f.level }}">
+            <strong>{{ t('level_' ~ f.level) }}</strong> {{ t('rule_' ~ f.code) }}
+            {% if f.excerpt %}<q>{{ f.excerpt }}</q>{% endif %}
+          </li>
+        {% else %}
+          <li>{{ t('findings_none') }}</li>
+        {% endfor %}
+      </ul>
+
+      {% if asset.status == 'draft' %}
+        <form method="post" action="{{ url_for('submit', asset_id=asset.id) }}">
+          {{ token() }}
+          <button {{ 'disabled' if blocked }}>{{ t('button_submit') }}</button>
+        </form>
+      {% elif asset.status == 'in_review' %}
+        <form method="post" action="{{ url_for('decide', asset_id=asset.id) }}">
+          {{ token() }}
+          <input type="hidden" name="version" value="{{ asset.version }}">
+          {{ who('field_reviewer') }}
+          <label>{{ t('field_note') }} <textarea name="note" rows="3" maxlength="1000"></textarea></label>
+          <button name="verdict" value="approved" {{ 'disabled' if blocked }}>{{ t('button_approve') }}</button>
+          <button name="verdict" value="changes_requested" class="secondary">{{ t('button_changes') }}</button>
+        </form>
+      {% endif %}
+
+      {% if asset.channel == 'affiliate' %}
+        <h2>{{ t('placements_heading') }}</h2>
+        <ul>
+          {% for p in placements %}
+            <li>
+              {{ p.name }}: <a href="{{ p.url }}" rel="noopener noreferrer">{{ p.url }}</a>
+              {% if p.version != asset.version %}<strong class="stale">{{ t('placement_old') }}</strong>{% endif %}
+              <form class="inline" method="post" action="{{ url_for('unplace', placement_id=p.id) }}">
+                {{ token() }}{{ who() }}<button class="secondary">{{ t('button_remove') }}</button>
+              </form>
+            </li>
+          {% else %}
+            <li class="empty">{{ t('empty_list') }}</li>
+          {% endfor %}
+        </ul>
+        {% if asset.status == 'approved' %}
+          <form method="post" action="{{ url_for('place', asset_id=asset.id) }}">
+            {{ token() }}
+            <label>{{ t('field_affiliate') }}
+              <select name="affiliate">{% for f in affiliates %}<option value="{{ f.id }}">{{ f.name }}</option>{% endfor %}</select>
+            </label>
+            <label>{{ t('field_url') }} <input name="url" type="url" required></label>
+            {{ who() }}
+            <button>{{ t('button_place') }}</button>
+          </form>
+        {% endif %}
+      {% endif %}
+
+      <h2>{{ t('nav_history') }}</h2>
+      <ol class="log">
+        {% for e in events %}
+          <li>{{ e.at }}, {{ e.who }}, {{ t('action_' ~ e.action) }} (v{{ e.version }}){% if e.note %}<q>{{ e.note }}</q>{% endif %}</li>
+        {% else %}
+          <li class="empty">{{ t('empty_list') }}</li>
+        {% endfor %}
+      </ol>
+    </aside>
+  </div>
+{% endblock %}

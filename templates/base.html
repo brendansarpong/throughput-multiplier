@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t('app_name') }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="name" href="{{ url_for('queue') }}">{{ t('app_name') }}</a>
+    <nav>
+      <a href="{{ url_for('queue') }}">{{ t('nav_queue') }}</a>
+      <a href="{{ url_for('new_asset') }}">{{ t('nav_new') }}</a>
+      <a href="{{ url_for('claims_page') }}">{{ t('nav_claims') }}</a>
+      <a href="{{ url_for('affiliates') }}">{{ t('nav_affiliates') }}</a>
+      <a href="{{ url_for('history') }}">{{ t('nav_history') }}</a>
+    </nav>
+  </header>
+  <main>
+    {% for msg in get_flashed_messages() %}
+      <p class="alert" role="alert">{{ t(msg) }}</p>
+    {% endfor %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

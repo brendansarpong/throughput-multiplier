@@ -1,0 +1,4 @@
+{% macro token() %}<input type="hidden" name="token" value="{{ session.token }}">{% endmacro %}
+{% macro who(key='field_your_name') %}
+  <label>{{ t(key) }} <input name="who" required maxlength="60"></label>
+{% endmacro %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_fields.html" import token, who %}
+{% block main %}
+  <h1>{{ t('claims_title') }}</h1>
+  <div class="split">
+    <table>
+      <thead><tr><th>{{ t('col_claim') }}</th><th>{{ t('col_product') }}</th><th>{{ t('col_expires') }}</th><th>{{ t('col_status') }}</th></tr></thead>
+      <tbody>
+        {% for c in claims %}
+          <tr>
+            <td><a href="{{ url_for('claim', claim_id=c.id) }}">{{ c.text }}</a></td>
+            <td>{{ t('product_' ~ c.product) }}</td>
+            <td>{{ c.expires }}</td>
+            <td>{{ t('claim_expired' if c.expired else 'claim_active') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="empty">{{ t('empty_list') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <form method="post">
+      <h2>{{ t('claims_add') }}</h2>
+      {{ token() }}
+      <label>{{ t('field_product') }}
+        <select name="product">{% for p in PRODUCTS %}<option value="{{ p }}">{{ t('product_' ~ p) }}</option>{% endfor %}</select>
+      </label>
+      <label>{{ t('col_claim') }} <textarea name="text" rows="3" required maxlength="500"></textarea></label>
+      <label>{{ t('field_disclosure') }} <textarea name="disclosure" rows="3" maxlength="1000"></textarea></label>
+      <label>{{ t('col_expires') }} <input type="date" name="expires"></label>
+      {{ who('field_reviewer') }}
+      <button>{{ t('button_add_claim') }}</button>
+    </form>
+  </div>
+{% endblock %}

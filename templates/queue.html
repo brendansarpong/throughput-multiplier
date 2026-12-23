@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% macro table(rows) %}
+  {% if rows %}
+  <table>
+    <thead><tr>
+      <th>{{ t('col_title') }}</th><th>{{ t('col_product') }}</th><th>{{ t('col_channel') }}</th>
+      <th>{{ t('col_status') }}</th><th class="num">{{ t('col_new') }}</th><th class="num">{{ t('col_flags') }}</th><th>{{ t('col_updated') }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><a href="{{ url_for('asset', asset_id=r.id) }}">{{ r.title }}</a></td>
+        <td>{{ t('product_' ~ r.product) }}</td>
+        <td>{{ t('channel_' ~ r.channel) }}</td>
+        <td>{{ t('status_' ~ r.status) }}</td>
+        <td class="num">{{ r.new }}</td>
+        <td class="num">{{ r.flags }}</td>
+        <td>{{ r.updated }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">{{ t('empty_list') }}</p>
+  {% endif %}
+{% endmacro %}
+{% block main %}
+  <h1>{{ t('queue_title') }}</h1>
+  {% for key, rows in lanes %}
+    <section>
+      <h2>{{ t(key) }}</h2>
+      {{ table(rows) }}
+    </section>
+  {% endfor %}
+  <section>
+    <h2>{{ t('queue_others') }}</h2>
+    {{ table(others) }}
+  </section>
+{% endblock %}

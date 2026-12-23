@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_fields.html" import token %}
+{% block main %}
+  <h1>{{ t('affiliates_title') }}</h1>
+  <table>
+    <thead><tr><th>{{ t('field_affiliate') }}</th><th class="num">{{ t('col_live') }}</th></tr></thead>
+    <tbody>
+      {% for a in affiliates %}
+        <tr><td>{{ a.name }}</td><td class="num">{{ a.live }}</td></tr>
+      {% else %}
+        <tr><td colspan="2" class="empty">{{ t('empty_list') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <form method="post">
+    {{ token() }}
+    <label>{{ t('field_affiliate') }} <input name="name" required maxlength="100"></label>
+    <button>{{ t('button_add_affiliate') }}</button>
+  </form>
+{% endblock %}

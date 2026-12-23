@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_fields.html" import token, who %}
+{% block main %}
+  <h1>{{ claim.text }}</h1>
+  {% if claim.disclosure %}<p>{{ claim.disclosure }}</p>{% endif %}
+  <p>{{ t('claim_expired' if expired else 'claim_active') }} {{ claim.expires }}</p>
+
+  <h2>{{ t('recall_live') }}</h2>
+  <ul>
+    {% for p in live %}
+      <li>{{ p.name }}: <a href="{{ p.url }}" rel="noopener noreferrer">{{ p.url }}</a> (<a href="{{ url_for('asset', asset_id=p.asset_id) }}">{{ p.title }}</a>)</li>
+    {% else %}
+      <li class="empty">{{ t('empty_list') }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>{{ t('recall_assets') }}</h2>
+  <ul>
+    {% for a in assets %}
+      <li><a href="{{ url_for('asset', asset_id=a.id) }}">{{ a.title }}</a> ({{ t('status_' ~ a.status) }})</li>
+    {% else %}
+      <li class="empty">{{ t('empty_list') }}</li>
+    {% endfor %}
+  </ul>
+
+  {% if not claim.retired %}
+    <form method="post" action="{{ url_for('retire', claim_id=claim.id) }}">
+      {{ token() }}{{ who('field_reviewer') }}
+      <button class="secondary">{{ t('button_retire') }}</button>
+    </form>
+  {% endif %}
+{% endblock %}
