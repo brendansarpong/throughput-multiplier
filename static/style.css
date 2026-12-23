@@ -4,11 +4,12 @@
   --red: #b3261e;
   --amber: #ffe27a;
   --green: #1d6b45;
+  --loki: #12823b;
 }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: #fff; font: 15px/1.5 "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 14px 24px; border-bottom: 3px double var(--ink); }
-.name { font-weight: 700; text-decoration: none; }
+.name { color: var(--loki); font-size: 20px; font-weight: 700; text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 20px; }
 a { color: inherit; }
 main { max-width: 1120px; margin: 0 auto; padding: 8px 24px 64px; }

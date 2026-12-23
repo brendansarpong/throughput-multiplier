@@ -2,11 +2,13 @@ import re
 
 import pytest
 
+import words
 from app import create_app
 
 
 @pytest.fixture
-def client(tmp_path):
+def client(tmp_path, monkeypatch):
+    monkeypatch.setattr(words, "words", {})
     return create_app(str(tmp_path / "t.db")).test_client()
 
 

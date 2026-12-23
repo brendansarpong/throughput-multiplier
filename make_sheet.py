@@ -1,6 +1,6 @@
 import csv
 
-from words import SHEET, load
+from words import SHEET
 
 ROWS = []
 
@@ -52,10 +52,14 @@ add("Sample data", [
 ])
 
 if __name__ == "__main__":
-    done = load() if SHEET.exists() else {}
+    old = {}
+    if SHEET.exists():
+        with open(SHEET, encoding="utf-8-sig") as fh:
+            old = {r["key"]: r for r in csv.DictReader(fh)}
     with open(SHEET, "w", newline="", encoding="utf-8-sig") as fh:
         out = csv.writer(fh)
-        out.writerow(["key", "where_it_shows", "what_it_needs_to_say", "your_text"])
+        out.writerow(["key", "where_it_shows", "what_it_needs_to_say", "my_draft", "your_text"])
         for key, where, hint in ROWS:
-            out.writerow([key, where, hint, done.get(key, "")])
+            kept = old.get(key, {})
+            out.writerow([key, where, hint, kept.get("my_draft", ""), kept.get("your_text", "")])
     print(len(ROWS))

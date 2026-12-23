@@ -1,128 +1,128 @@
-﻿key,where_it_shows,what_it_needs_to_say,your_text
-app_name,Every page,product name,Throughput Multiplier
-empty_list,Every page,shown when a list has nothing in it,
-nav_queue,Top navigation,link to review queue,
-nav_new,Top navigation,link to new submission,
-nav_claims,Top navigation,link to claim library,
-nav_affiliates,Top navigation,link to affiliates,
-nav_history,Top navigation,link to audit history,
-queue_title,Queue page,page heading,
-lane_fast,Queue page,items with no new claims and no warnings,
-lane_full,Queue page,items needing real review,
-queue_others,Queue page,drafts and approved items,
-col_title,Table column,asset name,
-col_product,Table column,"loan, card or mortgage",
-col_channel,Table column,where it runs,
-col_status,Table column,status,
-col_new,Table column,count of unapproved claims,
-col_flags,Table column,count of rule findings,
-col_updated,Table column,last change time,
-col_version,Table column,version number,
-col_claim,Table column,claim wording,
-col_expires,Table column,expiry date,
-col_live,Table column,count of live placements,
-col_when,Table column,time,
-col_who,Table column,person,
-col_action,Table column,what happened,
-col_note,Table column,comment,
-product_personal_loan,Dropdown option,product,
-product_credit_card,Dropdown option,product,
-product_mortgage,Dropdown option,mortgage prequalification,
-channel_email,Dropdown option,channel,
-channel_social,Dropdown option,channel,
-channel_landing_page,Dropdown option,channel,
-channel_paid_search,Dropdown option,channel,
-channel_affiliate,Dropdown option,channel,
-status_draft,Status,"not yet sent, or sent back",
-status_in_review,Status,waiting on a reviewer,
-status_approved,Status,cleared to publish,
-claim_active,Status,claim can be used,
-claim_expired,Status,claim expired or retired,
-field_title,Form label,asset name,
-field_owner,Form label,marketer's name,
-field_product,Form label,product,
-field_channel,Form label,channel,
-field_body,Form label,the ad copy,
-field_your_name,Form label,person doing the action,
-field_reviewer,Form label,compliance reviewer's name,
-field_note,Form label,reviewer comment,
-field_affiliate,Form label,affiliate partner,
-field_url,Form label,page where the ad is live,
-field_disclosure,Form label,text that must appear with the claim,
-button_check,Button,save draft and run checks,
-button_save,Button,save a new version,
-button_submit,Button,send to compliance,
-button_approve,Button,approve,
-button_changes,Button,send back,
-button_place,Button,record where it is live,
-button_remove,Button,mark as taken down,
-button_add_claim,Button,approve a new claim,
-button_retire,Button,stop a claim being used,
-button_add_affiliate,Button,add a partner,
-new_title,Asset page,heading on the new submission page,
-approved_claims,Asset page,heading above reusable claims,
-legend_approved,Asset page,green underline,
-legend_new,Asset page,yellow highlight,
-legend_disclosure,Asset page,dotted underline,
-changes_since,Asset page,"heading, a version number follows it",
-edit_heading,Asset page,opens the editor,
-findings_heading,Asset page,heading above rule results,
-findings_none,Asset page,no problems found,
-level_block,Asset page,one word: must fix,
-level_warn,Asset page,one word: reviewer should look,
-placements_heading,Asset page,where it is live,
-placement_old,Asset page,affiliate is running an older version,
-claims_title,Other pages,claim library heading,
-claims_add,Other pages,heading above the add form,
-recall_live,Other pages,affiliate pages using this claim,
-recall_assets,Other pages,assets using this claim,
-affiliates_title,Other pages,heading,
-history_title,Other pages,heading,
-history_download,Other pages,link that downloads a CSV,
-error_page,Other pages,"page not found, or form expired",
-rule_trigger_needs_apr,Rule message,"loan ad states payment, term, down payment or finance charge but no APR",
-rule_trigger_needs_term,Rule message,same kind of ad but no repayment period,
-rule_card_needs_apr,Rule message,card ad mentions a fee or percentage but no APR,
-rule_card_needs_annual_fee,Rule message,card ad mentions a fee or percentage but not the annual fee,
-rule_rate_not_apr,Rule message,a rate is stated without calling it APR,
-rule_guaranteed,Rule message,promises guaranteed approval,
-rule_no_credit_check,Rule message,says no credit check,
-rule_preapproved,Rule message,"says preapproved, needs a basis",
-rule_risk_free,Rule message,says risk free,
-rule_government,Rule message,implies government backing,
-rule_prequal_promise,Rule message,prequalify with no 'not a commitment' wording,
-rule_affiliate_disclosure,Rule message,affiliate ad does not say it is paid,
-rule_nmls_missing,Rule message,mortgage ad with no NMLS ID,
-rule_equal_housing,Rule message,mortgage ad with no equal housing statement,
-rule_claim_expired,Rule message,uses an expired claim,
-rule_claim_disclosure,Rule message,claim used without its required text,
-error_missing_fields,Error message,something required is empty,
-error_wrong_status,Error message,item changed or is not at that step,
-error_blocked,Error message,must-fix problems remain,
-error_own_work,Error message,cannot approve your own submission,
-error_note_needed,Error message,sending back needs a comment,
-error_bad_placement,Error message,"needs a partner, your name and a web address",
-error_bad_date,Error message,date not valid,
-action_created,History action,past tense,
-action_edited,History action,past tense,
-action_submitted,History action,past tense,
-action_approved,History action,past tense,
-action_changes_requested,History action,past tense,
-action_placed,History action,past tense,
-action_removed,History action,past tense,
-action_claim_added,History action,past tense,
-action_claim_retired,History action,past tense,
-sample_owner,Sample data,fictional marketer's first name,
-sample_affiliate_name,Sample data,fictional affiliate site,
-sample_loan_claim,Sample data,"one loan claim with an APR range, one sentence",
-sample_loan_disclosure,Sample data,text that must go with it,
-sample_card_claim,Sample data,one card claim mentioning APR and annual fee,
-sample_card_disclosure,Sample data,text that must go with it,
-sample_mortgage_claim,Sample data,one prequalification claim,
-sample_mortgage_disclosure,Sample data,include: not a commitment,
-sample_ad1_title,Sample data,loan email name,
-sample_ad1_body,Sample data,"copy your loan claim and disclosure exactly, add no other numbers (lands in fast lane)",
-sample_ad2_title,Sample data,affiliate card post name,
-sample_ad2_body,Sample data,"say it is paid, use card claim and disclosure, add one new number claim (lands in full review)",
-sample_ad3_title,Sample data,mortgage page name,
-sample_ad3_body,Sample data,include the word guaranteed approval (stays a blocked draft),
+﻿key,where_it_shows,what_it_needs_to_say,my_draft,your_text
+app_name,Every page,product name,,ThruMult
+empty_list,Every page,shown when a list has nothing in it,,None
+nav_queue,Top navigation,link to review queue,,Queue
+nav_new,Top navigation,link to new submission,,New submission
+nav_claims,Top navigation,link to claim library,,Claims
+nav_affiliates,Top navigation,link to affiliates,,Affiliates
+nav_history,Top navigation,link to audit history,,History
+queue_title,Queue page,page heading,,Review queue
+lane_fast,Queue page,items with no new claims and no warnings,,Fast lane
+lane_full,Queue page,items needing real review,,Full review
+queue_others,Queue page,drafts and approved items,,Drafts and approved
+col_title,Table column,asset name,,Title
+col_product,Table column,"loan, card or mortgage",,Product
+col_channel,Table column,where it runs,,Channel
+col_status,Table column,status,,Status
+col_new,Table column,count of unapproved claims,,New claims
+col_flags,Table column,count of rule findings,,Flags
+col_updated,Table column,last change time,,Updated
+col_version,Table column,version number,,Version
+col_claim,Table column,claim wording,,Claim
+col_expires,Table column,expiry date,,Expires
+col_live,Table column,count of live placements,,Live placements
+col_when,Table column,time,,When
+col_who,Table column,person,,Who
+col_action,Table column,what happened,,Action
+col_note,Table column,comment,,Note
+product_personal_loan,Dropdown option,product,,Personal loan
+product_credit_card,Dropdown option,product,,Credit card
+product_mortgage,Dropdown option,mortgage prequalification,,Mortgage prequalification
+channel_email,Dropdown option,channel,,Email
+channel_social,Dropdown option,channel,,Social
+channel_landing_page,Dropdown option,channel,,Landing page
+channel_paid_search,Dropdown option,channel,,Paid search
+channel_affiliate,Dropdown option,channel,,Affiliate
+status_draft,Status,"not yet sent, or sent back",,Draft
+status_in_review,Status,waiting on a reviewer,,In review
+status_approved,Status,cleared to publish,,Approved
+claim_active,Status,claim can be used,,Active
+claim_expired,Status,claim expired or retired,,Expired
+field_title,Form label,asset name,,Title
+field_owner,Form label,marketer's name,,Owner
+field_product,Form label,product,,Product
+field_channel,Form label,channel,,Channel
+field_body,Form label,the ad copy,,Ad copy
+field_your_name,Form label,person doing the action,,Your name
+field_reviewer,Form label,compliance reviewer's name,,Reviewer name
+field_note,Form label,reviewer comment,,Note
+field_affiliate,Form label,affiliate partner,,Affiliate
+field_url,Form label,page where the ad is live,,URL
+field_disclosure,Form label,text that must appear with the claim,,Required disclosure
+button_check,Button,save draft and run checks,,Run checks
+button_save,Button,save a new version,,Save new version
+button_submit,Button,send to compliance,,Submit for review
+button_approve,Button,approve,,Approve
+button_changes,Button,send back,,Request changes
+button_place,Button,record where it is live,,Add placement
+button_remove,Button,mark as taken down,,Remove
+button_add_claim,Button,approve a new claim,,Approve claim
+button_retire,Button,stop a claim being used,,Retire claim
+button_add_affiliate,Button,add a partner,,Add affiliate
+new_title,Asset page,heading on the new submission page,,New submission
+approved_claims,Asset page,heading above reusable claims,,Approved claims
+legend_approved,Asset page,green underline,,Approved claim
+legend_new,Asset page,yellow highlight,,New claim
+legend_disclosure,Asset page,dotted underline,,Disclosure
+changes_since,Asset page,"heading, a version number follows it",,Changes since version
+edit_heading,Asset page,opens the editor,,Edit copy
+findings_heading,Asset page,heading above rule results,,Findings
+findings_none,Asset page,no problems found,,No findings
+level_block,Asset page,one word: must fix,,Must fix
+level_warn,Asset page,one word: reviewer should look,,Check
+placements_heading,Asset page,where it is live,,Placements
+placement_old,Asset page,affiliate is running an older version,,Older version
+claims_title,Other pages,claim library heading,,Claim library
+claims_add,Other pages,heading above the add form,,Add claim
+recall_live,Other pages,affiliate pages using this claim,,Live placements
+recall_assets,Other pages,assets using this claim,,Submissions
+affiliates_title,Other pages,heading,,Affiliates
+history_title,Other pages,heading,,History
+history_download,Other pages,link that downloads a CSV,,Download CSV
+error_page,Other pages,"page not found, or form expired",Page not found or form expired.,
+rule_trigger_needs_apr,Rule message,"loan ad states payment, term, down payment or finance charge but no APR",Payment or term is stated without an APR.,
+rule_trigger_needs_term,Rule message,same kind of ad but no repayment period,State the repayment period.,
+rule_card_needs_apr,Rule message,card ad mentions a fee or percentage but no APR,A fee or percentage is mentioned without an APR.,
+rule_card_needs_annual_fee,Rule message,card ad mentions a fee or percentage but not the annual fee,State the annual fee.,
+rule_rate_not_apr,Rule message,a rate is stated without calling it APR,State the rate as an APR.,
+rule_guaranteed,Rule message,promises guaranteed approval,Approval can't be promised.,
+rule_no_credit_check,Rule message,says no credit check,"Remove ""no credit check"".",
+rule_preapproved,Rule message,"says preapproved, needs a basis","Confirm there is a basis for ""preapproved"".",
+rule_risk_free,Rule message,says risk free,"Confirm ""risk free"" is accurate.",
+rule_government,Rule message,implies government backing,This may imply government backing.,
+rule_prequal_promise,Rule message,prequalify with no 'not a commitment' wording,Say that prequalifying is not a commitment.,
+rule_affiliate_disclosure,Rule message,affiliate ad does not say it is paid,Say that this is a paid placement.,
+rule_nmls_missing,Rule message,mortgage ad with no NMLS ID,Add the NMLS ID.,
+rule_equal_housing,Rule message,mortgage ad with no equal housing statement,Add the equal housing statement.,
+rule_claim_expired,Rule message,uses an expired claim,This claim is expired or retired.,
+rule_claim_disclosure,Rule message,claim used without its required text,This claim is missing its required disclosure.,
+error_missing_fields,Error message,something required is empty,Fill in all required fields.,
+error_wrong_status,Error message,item changed or is not at that step,This item has changed. Reload and try again.,
+error_blocked,Error message,must-fix problems remain,Fix the required items first.,
+error_own_work,Error message,cannot approve your own submission,You can't approve your own submission.,
+error_note_needed,Error message,sending back needs a comment,Add a note explaining the changes.,
+error_bad_placement,Error message,"needs a partner, your name and a web address",Pick an affiliate and enter your name and a full URL.,
+error_bad_date,Error message,date not valid,Enter a valid date.,
+action_created,History action,past tense,,Created
+action_edited,History action,past tense,,Edited
+action_submitted,History action,past tense,,Submitted
+action_approved,History action,past tense,,Approved
+action_changes_requested,History action,past tense,,Changes requested
+action_placed,History action,past tense,,Placement added
+action_removed,History action,past tense,,Placement removed
+action_claim_added,History action,past tense,,Claim approved
+action_claim_retired,History action,past tense,,Claim retired
+sample_owner,Sample data,fictional marketer's first name,,
+sample_affiliate_name,Sample data,fictional affiliate site,,
+sample_loan_claim,Sample data,"one loan claim with an APR range, one sentence",,
+sample_loan_disclosure,Sample data,text that must go with it,,
+sample_card_claim,Sample data,one card claim mentioning APR and annual fee,,
+sample_card_disclosure,Sample data,text that must go with it,,
+sample_mortgage_claim,Sample data,one prequalification claim,,
+sample_mortgage_disclosure,Sample data,include: not a commitment,,
+sample_ad1_title,Sample data,loan email name,,
+sample_ad1_body,Sample data,"copy your loan claim and disclosure exactly, add no other numbers (lands in fast lane)",,
+sample_ad2_title,Sample data,affiliate card post name,,
+sample_ad2_body,Sample data,"say it is paid, use card claim and disclosure, add one new number claim (lands in full review)",,
+sample_ad3_title,Sample data,mortgage page name,,
+sample_ad3_body,Sample data,include the word guaranteed approval (stays a blocked draft),,

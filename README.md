@@ -1,4 +1,4 @@
-# Throughput Multiplier
+# ThruMult
 
 Make a product that helps the marketing team that streamlines the (currently lagging) workflow that uses legacy tech like Excel and email for marketing approvals
 
